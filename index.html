@@ -2,7 +2,8 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#091624">
   <title>e-Laporan & e-Buku Saku POLSUSKA</title>
   <style>
     :root {
@@ -34,7 +35,8 @@
       background: radial-gradient(circle at top center, #15324e 0%, var(--bg-deep) 72%);
       color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 88px;
+      min-height: 100dvh;
+      padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
     }
 
     /* ================= HEADER ================= */
@@ -615,6 +617,7 @@
       border-top: 1px solid rgba(255,255,255,0.12);
       display: flex;
       justify-content: space-around;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
       z-index: 70;
     }
 
@@ -716,6 +719,64 @@
       z-index: 200;
     }
     .toast.show { opacity: 1; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      .view { animation: none; }
+      .menu-card-3d { transition: none; }
+    }
+    /* ===== Tampilan Rangkaian CCTV & Crew KA (dari Laporan_Pamka_UPDATE) ===== */
+    .pk{--card:#12283e;--inp:#081522;--line:rgba(255,255,255,.16);--tx:#fff;--mut:#b4c6d8;--blue:#3b82f6;--ok:#16a34a;--off:#dc2626;--amb:#d97706;--gray:#4b5563;--go:#15803d;color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+    .pk[hidden],.pk [hidden]{display:none!important}
+.pk .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.pk .card h2{font-size:15px;font-weight:650;color:var(--tx);margin:0 0 10px}
+.pk label{font-size:13px;color:var(--mut);display:block;margin:8px 0 4px}
+.pk input,.pk select,.pk textarea{width:100%;background:var(--inp);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;min-width:0}
+.pk input:focus,.pk select:focus,.pk textarea:focus{outline:2px solid var(--blue);outline-offset:0}
+.pk button{font:inherit;color:var(--tx);border-radius:12px;padding:10px 12px;background:var(--inp);border:1px solid var(--line);cursor:pointer}
+.pk button:focus-visible,.pk .pick:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+.pk .g2,.pk .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pk .row{display:flex;gap:8px;align-items:center}
+.pk .mut,.pk .hint{color:var(--mut);font-size:14px}
+.pk .add{width:100%;margin-top:10px;border:1.5px dashed var(--blue);color:var(--blue);background:transparent;font-weight:700}
+.pk .pick{display:block;text-align:center;margin:0;padding:12px;background:var(--blue);color:#fff;border:0;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer}
+.pk .pick input{display:none}
+.pk pre{white-space:pre-wrap;word-break:break-word;font:14px/1.5 ui-monospace,Menlo,monospace;margin:0;background:var(--inp);border-radius:12px;padding:12px;border:1px solid var(--line)}
+.pk .item{display:flex;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.pk .item:first-of-type{border-top:0}
+.pk .item .nm{flex:1 1 130px}
+.pk .cnt{display:flex;align-items:center;gap:6px}
+.pk .cnt button{width:36px;padding:8px 0;font-weight:700}
+.pk .cnt b{min-width:16px;text-align:center}
+.pk .tog{min-width:62px;font-weight:700;color:#fff;border:0}
+.pk .on{background:var(--ok)}
+.pk .off{background:var(--off)}
+.pk #app-cctv .del{width:38px;padding:8px 0;color:var(--off)}
+.pk .st{display:flex;gap:6px;flex:1 1 100%}
+.pk .st button{flex:1;padding:9px 2px;font-size:13px;font-weight:700}
+.pk .st button.a-ON{background:var(--ok);color:#fff;border:0}
+.pk .st button.a-OFF{background:var(--off);color:#fff;border:0}
+.pk .st button.a-NIHIL{background:var(--amb);color:#fff;border:0}
+.pk .st button.a-TIADA{background:var(--gray);color:#fff;border:0}
+.pk #msg{margin-top:10px;font-size:14px;color:var(--mut);white-space:pre-wrap}
+.pk .bar{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 35%)}
+.pk .bar button{display:block;width:100%;max-width:532px;margin:0 auto;background:var(--go);color:#fff;border:0;font-weight:700;font-size:17px;padding:15px;border-radius:16px}
+.pk .person{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px;background:var(--inp)}
+.pk .person input{background:var(--card)}
+.pk .ph{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut)}
+.pk #app-crew .del{background:none;border:1px solid var(--off);color:var(--off);border-radius:8px;padding:4px 10px;font-size:13px}
+.pk #app-crew .add{margin-top:0}
+.pk .copy{width:100%;padding:14px;border:0;border-radius:12px;background:var(--go);color:#fff;font-size:16px;font-weight:600}
+.pk .copy.ok{background:#1f9d55}
+.pk .prev{background:var(--inp);border:1px solid var(--line);border-radius:12px;padding:16px 12px;margin-bottom:12px;text-align:left;font-size:15px;line-height:1.5}
+.pk .pt{font-weight:700;margin:4px 0 10px}
+.pk .tbl{display:grid;grid-template-columns:max-content max-content minmax(0,1fr);column-gap:8px;width:fit-content;max-width:100%;margin:0 0 16px;text-align:left}
+.pk .tbl span:nth-child(3n+1){font-weight:600}
+.pk .sec{margin-bottom:12px}
+.pk .sh{color:var(--mut);font-size:13px;font-weight:600}
+.pk .pg{margin-top:4px}
+.pk .pn{font-weight:700;word-break:break-word}
+.pk .ft{margin:16px 0 0;font-weight:400;color:var(--mut)}
+    .pk .bar{position:sticky;bottom:64px;left:auto;right:auto;padding:10px 0 0;background:none;z-index:5}
   </style>
 </head>
 <body>
@@ -883,6 +944,98 @@
 
       <div class="submenu-grid" id="laporanPills"></div>
       <div id="laporanFormContainer"></div>
+
+      <div class="pk" id="pkWrap" hidden>
+<section class="app" id="app-cctv">
+
+<div class="card">
+<h2>Baca dari foto</h2>
+<div class="g2">
+<label class="pick">📷 Kamera<input type="file" accept="image/*" capture="environment" id="cam"></label>
+<label class="pick">🖼️ Galeri<input type="file" accept="image/*" id="gal"></label>
+</div>
+<div id="msg">Foto dibaca otomatis (butuh internet). Pengisian manual tetap bisa offline.</div>
+</div>
+
+<div class="card">
+<h2>Data umum</h2>
+<div class="g2">
+<div><label>Salam</label><select id="salam"><option>Pagi</option><option>Siang</option><option>Malam</option></select></div>
+<div><label>Tanggal</label><input type="date" id="tgl"></div>
+</div>
+<div class="mut" id="tglTxt" style="margin-top:6px"></div>
+<label>Nama &amp; Nomor KA</label><input id="ka" placeholder="mis. Argo Wilis 7">
+<label>Relasi</label><input id="relasi" placeholder="mis. Bandung - Surabaya Gubeng">
+<label>Nomor Lokomotif</label><input id="lok" placeholder="mis. CC 206 13 45">
+</div>
+
+<div class="card">
+<h2>Susunan rangkaian &amp; CCTV</h2>
+<div id="rang"></div>
+<button class="add" id="addR">+ Tambah kolom kereta</button>
+<button class="add" id="addP">+ Tambah pembangkit</button>
+</div>
+
+<div class="card">
+<h2>Keterangan layar monitor</h2>
+<div id="mon"></div>
+<button class="add" id="addM">+ Tambah kolom monitor</button>
+</div>
+
+<div class="card">
+<h2>Kru KA yang berdinas</h2>
+<div id="kru"></div>
+</div>
+
+<div class="card">
+<h2>Preview laporan</h2>
+<pre id="out"></pre>
+</div>
+
+<div class="bar"><button id="copy">Salin Laporan (WhatsApp)</button></div>
+</section>
+
+<!-- ============ TAB 2: LAPORAN CREW KA ============ -->
+<section class="app" id="app-crew" hidden>
+
+<div class="card"><h2>Foto dokumen</h2>
+<div class="row2"><button class="pick" type="button" id="bCam">📷 Kamera</button><button class="pick" type="button" id="bGal">🖼️ Galeri</button></div>
+<input type="file" id="fCam" accept="image/*" capture="environment" hidden>
+<input type="file" id="fGal" accept="image/*" hidden>
+<div class="hint" id="fotoStatus" style="margin-top:10px">Ambil atau pilih foto dokumen dinas, data akan terisi otomatis.</div></div>
+
+<div class="card">
+<h2>Identitas KA</h2>
+<div class="row2">
+<div><label>No KA</label><input id="noka" placeholder="30B"></div>
+<div><label>Jam Berangkat</label><input id="jam" type="time"></div>
+</div>
+<label>Nama KA</label><input id="namaka" placeholder="Argo Anjasmoro">
+<label>Tanggal Keberangkatan</label><input id="tgl" type="date">
+<div class="hint" id="tglinfo"></div>
+<label>Relasi</label><input id="relasi" placeholder="GMR - SMT">
+</div>
+
+<div class="card"><h2>Pamka</h2><div id="pamkaList"></div>
+<button class="add" type="button" data-add="pamka">+ Tambah PAMKA</button></div>
+
+<div class="card"><h2>KDR</h2><div id="kdrList"></div>
+<button class="add" type="button" data-add="kdr">+ Tambah KDR</button></div>
+
+<div class="card"><h2>TKA</h2><div id="tkaList"></div>
+<button class="add" type="button" data-add="tka">+ Tambah TKA</button></div>
+
+<div class="card"><h2>OTC</h2><div id="otcList"></div>
+<button class="add" type="button" data-add="otc">+ Tambah OTC</button></div>
+
+<div class="card"><h2>Prama/i</h2><div id="pramaList"></div>
+<button class="add" type="button" data-add="prama">+ Tambah Prama/i</button></div>
+
+<div class="card"><h2>Preview</h2>
+<div id="out" class="prev"></div>
+<button class="copy" id="copyBtn" type="button">Salin Laporan (WhatsApp)</button></div>
+</section>
+      </div>
     </section>
 
     <!-- ================= 4. HALAMAN e-BUKU SAKU ================= -->
@@ -891,7 +1044,7 @@
         <h2>e-Buku Saku POLSUSKA</h2>
         <button class="btn-back-small" onclick="switchNav('viewHome')">&larr; Beranda</button>
       </div>
-      <input type="text" class="search-box" id="searchSaku" placeholder="Cari judul PERDIR atau SOP..." onkeyup="renderBukuSaku()">
+      <input type="text" class="search-box" id="searchSaku" placeholder="Cari judul PERDIR atau SOP..." oninput="renderBukuSaku()">
       <div class="interactive-tabs">
         <button class="main-tab-box active-tab" id="tabPerdir" onclick="switchSakuTab('PERDIR')">
           <span class="tab-code">PERDIR (2)</span>
@@ -982,30 +1135,50 @@
   <div class="toast" id="toast">Tersimpan!</div>
 
   <script>
+    const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+    const lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
+    const lsDel = k => { try { localStorage.removeItem(k); } catch (e) {} };
+    const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const todayLocal = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().split('T')[0]; };
+
+    function copyText(t) {
+      if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+      return new Promise((ok, no) => {
+        const a = document.createElement('textarea');
+        a.value = t; a.style.cssText = 'position:fixed;opacity:0';
+        document.body.appendChild(a); a.select();
+        try { document.execCommand('copy') ? ok() : no(); } catch (e) { no(e); }
+        a.remove();
+      });
+    }
+
     // Nama file gambar terpisah di folder yang sama dengan index.html
     const HERO_3D_IMAGE_URL = "banner-3d.jpg";
 
     function applyBannerImage() {
-      const savedImg = localStorage.getItem("polsuska_banner_img");
+      const savedImg = lsGet("polsuska_banner_img");
       const src = savedImg || HERO_3D_IMAGE_URL;
       const el = document.getElementById("heroArtBg");
       el.style.backgroundImage = src ? `url('${src}')` : "none";
     }
 
     function uploadBannerImage(input) {
-      if (input.files && input.files[0]) {
-        const reader = new FileReader();
-        reader.onload = e => {
-          try {
-            localStorage.setItem("polsuska_banner_img", e.target.result);
-            applyBannerImage();
-            showToast("Gambar banner diperbarui!");
-          } catch (err) {
-            showToast("Ukuran gambar terlalu besar untuk penyimpanan lokal");
-          }
-        };
-        reader.readAsDataURL(input.files[0]);
-      }
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        const k = Math.min(1, 900 / img.width);
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * k);
+        c.height = Math.round(img.height * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        if (lsSet('polsuska_banner_img', c.toDataURL('image/jpeg', 0.8))) { applyBannerImage(); showToast('Gambar banner diperbarui!'); }
+        else showToast('Gambar terlalu besar untuk penyimpanan lokal');
+      };
+      img.onerror = () => showToast('File gambar tidak dapat dibaca');
+      img.src = url;
     }
 
     const dataBukuSaku = [
@@ -1031,7 +1204,7 @@
     const strukturLaporan = {
       OPKA: [
         {
-          id: 'opka_cctv', icon: '&#128249;', label: 'Rangkaian & CCTV', judul: 'LAPORAN RANGKAIAN & CCTV KA',
+          id: 'opka_cctv', embed: 'cctv', icon: '&#128249;', label: 'Rangkaian & CCTV', judul: 'LAPORAN RANGKAIAN & CCTV KA',
           fields: [
             { id: 'ka', label: 'Nama & Nomor KA', placeholder: 'Contoh: KA 27 Muria' },
             { id: 'relasi', label: 'Relasi', placeholder: 'Contoh: SMT - GMR' },
@@ -1041,7 +1214,7 @@
           ]
         },
         {
-          id: 'opka_crew', icon: '&#128110;', label: 'Crew KA', judul: 'LAPORAN CREW DINAS KA',
+          id: 'opka_crew', embed: 'crew', icon: '&#128110;', label: 'Crew KA', judul: 'LAPORAN CREW DINAS KA',
           fields: [
             { id: 'ka', label: 'Nama & Nomor KA', placeholder: 'Contoh: KA 30B Argo Anjasmoro' },
             { id: 'relasi', label: 'Relasi', placeholder: 'Contoh: GMR - SMT' },
@@ -1095,7 +1268,7 @@
     let currentLaporanSub = 'opka_cctv';
     let currentSakuTab = 'PERDIR';
 
-    function switchNav(viewId) {
+    function switchNav(viewId, fromPop) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.getElementById(viewId).classList.add('active');
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
@@ -1106,6 +1279,8 @@
       if (viewId === 'viewProfil') { document.getElementById('navProfil').classList.add('active'); loadProfilInputs(); }
       if (viewId === 'viewLaporan' || viewId === 'viewCategoryPage') document.getElementById('navHome').classList.add('active');
 
+      document.getElementById('modalDoc').classList.remove('active');
+      if (!fromPop) { try { history.pushState({ v: viewId, c: currentCategory }, ''); } catch (e) {} }
       window.scrollTo(0, 0);
     }
 
@@ -1133,7 +1308,13 @@
 
     function renderLaporanForm() {
       const config = strukturLaporan[currentCategory].find(x => x.id === currentLaporanSub);
-      const today = new Date().toISOString().split('T')[0];
+      const em = config.embed;
+      document.getElementById('app-cctv').hidden = em !== 'cctv';
+      document.getElementById('app-crew').hidden = em !== 'crew';
+      document.getElementById('pkWrap').hidden = !em;
+      document.getElementById('laporanFormContainer').hidden = !!em;
+      if (em) return;
+      const today = todayLocal();
       const fieldsHtml = config.fields.map(f => f.type === 'textarea'
         ? `<div class="form-group"><label>${f.label}</label><textarea class="form-control" id="fld_${f.id}" placeholder="${f.placeholder || ''}"></textarea></div>`
         : `<div class="form-group"><label>${f.label}</label><input type="${f.type || 'text'}" class="form-control" id="fld_${f.id}" value="${f.type === 'date' ? today : ''}" placeholder="${f.placeholder || ''}"></div>`
@@ -1143,7 +1324,7 @@
         <div class="dark-card">
           <div class="dark-card-top">
             <div class="dark-card-title">${config.judul}</div>
-            <button class="btn-reset-mini" onclick="renderLaporanForm(); showToast('Form dikosongkan');">Reset</button>
+            <button class="btn-reset-mini" onclick="resetForm()">Reset</button>
           </div>
           ${fieldsHtml}
           <div class="form-group">
@@ -1160,44 +1341,82 @@
           </div>
         </div>
       `;
+      currentPhotoFile = null;
+      restoreDraft(config);
     }
 
+    let currentPhotoFile = null;
+    const draftKey = () => 'polsuska_draft_' + currentLaporanSub;
+
     function previewPhoto(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      currentPhotoFile = file;
       const preview = document.getElementById('photoPreview');
-      if (input.files && input.files[0]) {
-        const reader = new FileReader();
-        reader.onload = e => { preview.src = e.target.result; preview.style.display = 'block'; };
-        reader.readAsDataURL(input.files[0]);
-      }
+      preview.src = URL.createObjectURL(file);
+      preview.style.display = 'block';
+    }
+
+    function restoreDraft(config) {
+      let d = {};
+      try { d = JSON.parse(lsGet(draftKey()) || '{}'); } catch (e) {}
+      config.fields.forEach(f => {
+        const el = document.getElementById('fld_' + f.id);
+        if (el && f.type !== 'date' && d[f.id]) el.value = d[f.id];
+      });
+    }
+
+    function saveDraft() {
+      const config = strukturLaporan[currentCategory].find(x => x.id === currentLaporanSub);
+      if (!config) return;
+      const d = {};
+      config.fields.forEach(f => {
+        const el = document.getElementById('fld_' + f.id);
+        if (el && f.type !== 'date') d[f.id] = el.value;
+      });
+      lsSet(draftKey(), JSON.stringify(d));
+    }
+
+    function resetForm() {
+      lsDel(draftKey());
+      renderLaporanForm();
+      showToast('Form dikosongkan');
     }
 
     function generateLaporan(mode) {
       const config = strukturLaporan[currentCategory].find(x => x.id === currentLaporanSub);
-      const nama = localStorage.getItem('polsuska_nama') || 'Febry R. Nugroho';
-      const nipp = localStorage.getItem('polsuska_nipp') || '72846';
-      const wilayah = localStorage.getItem('polsuska_wilayah') || 'Daop 4 Semarang';
+      const nama = lsGet('polsuska_nama') || 'Febry R. Nugroho';
+      const nipp = lsGet('polsuska_nipp') || '72846';
+      const wilayah = lsGet('polsuska_wilayah') || 'Daop 4 Semarang';
+      let filled = 0;
       let text = `*${config.judul}*\n*${wilayah.toUpperCase()}*\n----------------------------------\n`;
       config.fields.forEach(f => {
-        const val = document.getElementById(`fld_${f.id}`).value.trim() || '-';
-        text += `*${f.label}:*\n${val}\n\n`;
+        let val = document.getElementById(`fld_${f.id}`).value.trim();
+        if (val && f.type === 'date') {
+          val = new Date(val + 'T00:00:00').toLocaleDateString('id-ID', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+        } else if (val) filled++;
+        text += `*${f.label}:*\n${val || '-'}\n\n`;
       });
+      if (!filled) { showToast('Isi minimal satu kolom laporan'); return; }
       text += `----------------------------------\n*Petugas Pelapor:*\n${nama} (NIPP: ${nipp})`;
       saveToRiwayat(config.judul, text);
       if (mode === 'copy') {
-        navigator.clipboard.writeText(text).then(() => showToast('Laporan disalin & masuk riwayat!'));
+        copyText(text).then(() => showToast('Laporan disalin & masuk riwayat!'), () => showToast('Gagal menyalin, salin dari menu Riwayat'));
+      } else if (currentPhotoFile && navigator.canShare && navigator.canShare({ files: [currentPhotoFile] })) {
+        navigator.share({ text, files: [currentPhotoFile] }).catch(() => {});
       } else {
         window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
       }
     }
 
     function saveToRiwayat(judul, isi) {
-      const list = JSON.parse(localStorage.getItem('polsuska_riwayat') || '[]');
+      const list = JSON.parse(lsGet('polsuska_riwayat') || '[]');
       list.unshift({ waktu: new Date().toLocaleString('id-ID'), judul, isi });
-      localStorage.setItem('polsuska_riwayat', JSON.stringify(list.slice(0, 30)));
+      lsSet('polsuska_riwayat', JSON.stringify(list.slice(0, 30)));
     }
 
     function renderRiwayat() {
-      const list = JSON.parse(localStorage.getItem('polsuska_riwayat') || '[]');
+      const list = JSON.parse(lsGet('polsuska_riwayat') || '[]');
       const container = document.getElementById('riwayatList');
       if (list.length === 0) {
         container.innerHTML = `<div class="dark-card" style="text-align:center; color:var(--text-muted);">Belum ada riwayat laporan tersimpan.</div>`;
@@ -1205,23 +1424,24 @@
       }
       container.innerHTML = list.map((item, idx) => `
         <div class="dark-card">
-          <div style="font-size:11px; color:var(--gold); margin-bottom:4px;">${item.waktu}</div>
-          <div style="font-size:14px; font-weight:800; margin-bottom:8px;">${item.judul}</div>
-          <pre style="white-space:pre-wrap; font-size:12px; color:#cbd5e1; background:#081522; padding:10px; border-radius:8px; margin-bottom:10px;">${item.isi}</pre>
+          <div style="font-size:11px; color:var(--gold); margin-bottom:4px;">${esc(item.waktu)}</div>
+          <div style="font-size:14px; font-weight:800; margin-bottom:8px;">${esc(item.judul)}</div>
+          <pre style="white-space:pre-wrap; font-size:12px; color:#cbd5e1; background:#081522; padding:10px; border-radius:8px; margin-bottom:10px;">${esc(item.isi)}</pre>
           <button class="btn-action btn-copy" style="width:100%;" onclick="copyRiwayat(${idx})">&#128203; Salin Ulang Laporan</button>
         </div>
       `).join('');
     }
 
     function copyRiwayat(idx) {
-      const list = JSON.parse(localStorage.getItem('polsuska_riwayat') || '[]');
+      const list = JSON.parse(lsGet('polsuska_riwayat') || '[]');
       if (list[idx]) {
-        navigator.clipboard.writeText(list[idx].isi).then(() => showToast('Riwayat laporan disalin!'));
+        copyText(list[idx].isi).then(() => showToast('Riwayat laporan disalin!'), () => showToast('Gagal menyalin'));
       }
     }
 
     function clearRiwayat() {
-      localStorage.removeItem('polsuska_riwayat');
+      if (!confirm('Hapus semua riwayat laporan?')) return;
+      lsDel('polsuska_riwayat');
       renderRiwayat();
       showToast('Riwayat dibersihkan');
     }
@@ -1234,6 +1454,10 @@
     }
 
     function renderBukuSaku() {
+      ['PERDIR', 'SOP'].forEach(k => {
+        document.querySelector(k === 'PERDIR' ? '#tabPerdir .tab-code' : '#tabSop .tab-code').textContent =
+          `${k} (${dataBukuSaku.filter(d => d.kategori === k).length})`;
+      });
       const keyword = document.getElementById('searchSaku').value.toLowerCase();
       const filtered = dataBukuSaku.filter(doc => {
         const matchTab = keyword ? true : (doc.kategori === currentSakuTab);
@@ -1267,24 +1491,24 @@
     }
 
     function loadProfilInputs() {
-      document.getElementById('setNama').value = localStorage.getItem('polsuska_nama') || 'Febry R. Nugroho';
-      document.getElementById('setNipp').value = localStorage.getItem('polsuska_nipp') || '72846';
-      document.getElementById('setWilayah').value = localStorage.getItem('polsuska_wilayah') || 'Daop 4 Semarang';
+      document.getElementById('setNama').value = lsGet('polsuska_nama') || 'Febry R. Nugroho';
+      document.getElementById('setNipp').value = lsGet('polsuska_nipp') || '72846';
+      document.getElementById('setWilayah').value = lsGet('polsuska_wilayah') || 'Daop 4 Semarang';
     }
 
     function saveSettings() {
-      localStorage.setItem('polsuska_nama', document.getElementById('setNama').value.trim());
-      localStorage.setItem('polsuska_nipp', document.getElementById('setNipp').value.trim());
-      localStorage.setItem('polsuska_wilayah', document.getElementById('setWilayah').value.trim());
+      lsSet('polsuska_nama', document.getElementById('setNama').value.trim());
+      lsSet('polsuska_nipp', document.getElementById('setNipp').value.trim());
+      lsSet('polsuska_wilayah', document.getElementById('setWilayah').value.trim());
       updateHomeDisplay();
       showToast('Pengaturan tersimpan!');
       switchNav('viewHome');
     }
 
     function updateHomeDisplay() {
-      const nama = localStorage.getItem('polsuska_nama') || 'Febry R. Nugroho';
-      const nipp = localStorage.getItem('polsuska_nipp') || '72846';
-      const wilayah = localStorage.getItem('polsuska_wilayah') || 'Daop 4 Semarang';
+      const nama = lsGet('polsuska_nama') || 'Febry R. Nugroho';
+      const nipp = lsGet('polsuska_nipp') || '72846';
+      const wilayah = lsGet('polsuska_wilayah') || 'Daop 4 Semarang';
       document.getElementById('bannerPetugas').textContent = `${nama} - NIPP. ${nipp}`;
       document.getElementById('headerDaop').textContent = wilayah.toUpperCase();
       document.getElementById('bannerUnit').innerHTML = `POLSUSKA ${wilayah.toUpperCase()}`;
@@ -1297,8 +1521,345 @@
       setTimeout(() => t.classList.remove('show'), 2200);
     }
 
+    document.getElementById('laporanFormContainer').addEventListener('input', saveDraft);
+    window.addEventListener('popstate', e => {
+      const st = e.state || { v: 'viewHome' };
+      if (st.c) currentCategory = st.c;
+      switchNav(st.v, true);
+      if (st.v === 'viewCategoryPage') {
+        currentLaporanSub = strukturLaporan[currentCategory][0].id;
+        document.getElementById('categoryPageTitle').textContent = `HALAMAN ${currentCategory}`;
+        renderLaporanPills();
+      }
+    });
+    try { history.replaceState({ v: 'viewHome' }, ''); } catch (e) {}
+
     applyBannerImage();
     updateHomeDisplay();
+  </script>
+  <script>
+var HARI=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+var BULAN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+/* ================= LAPORAN PAMKA CCTV ================= */
+(function(){
+var root=document.getElementById("app-cctv");
+function $(i){return root.querySelector("#"+i)}
+var KEY="pamka_cctv_v2";
+var uid=0;
+function nid(){return "r"+(++uid)+Date.now().toString(36)}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function autoSalam(){var h=new Date().getHours();return h<11?"Pagi":h<15?"Siang":"Malam"}
+function mkR(n){var r={id:nid(),n:n||"",c:2,on:true,m:"ON"};if(isP(r.n))r.p=true;return r}
+var S={salam:autoSalam(),tgl:today(),ka:"",relasi:"",lok:"",
+ rang:[mkR("")],extra:[],
+ kru:{mas:"",asmas:"",kdr:"",tka:"",pamka:""}};
+try{var sv=localStorage.getItem(KEY);if(sv){var o=JSON.parse(sv);if(o&&o.rang){S=o;S.tgl=S.tgl||today()}}}catch(e){}
+function toArr(v){if(Array.isArray(v))return v.length?v:[""];var a=String(v||"").split(/\s*[,;\/&\n]+\s*/).filter(Boolean);return a.length?a:[""]}
+S.kru=S.kru||{};S.kru.kdr=toArr(S.kru.kdr);S.kru.tka=toArr(S.kru.tka);S.kru.pamka=toArr(S.kru.pamka);
+S.rang.forEach(function(r){if(isP(r.n))r.p=true});
+if(Array.isArray(S.gen)){S.gen.forEach(function(g){var r=mkR(g.n||"");r.p=true;if(g.pos==="D")S.rang.unshift(r);else S.rang.push(r)});delete S.gen}
+if(!S.rang.some(function(r){return r.p})){var pr0=mkR("");pr0.p=true;S.rang.push(pr0)}
+if(!S.rang.length)S.rang=[mkR("")];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function isP(n){return /^\s*[A-Z]*P\d/i.test(n)}
+function isM(n){return /^\s*M/i.test(n)}
+function fmtDate(s){if(!s)return"";var p=s.split("-");var d=new Date(+p[0],+p[1]-1,+p[2]);return HARI[d.getDay()]+", "+String(d.getDate()).padStart(2,"0")+" "+BULAN[d.getMonth()]+" "+d.getFullYear()}
+
+function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+
+function renderRang(){
+ var box=$("rang");box.textContent="";
+ S.rang.forEach(function(r,i){
+  var it=el("div","item");
+  var inp=el("input","nm");inp.value=r.n;inp.placeholder="Seri kereta";
+  inp.oninput=function(){r.n=inp.value.toUpperCase();inp.value=r.n;if(isP(r.n))r.p=true;save();renderMon();renderOut()};
+  inp.onblur=function(){renderRang()};
+  it.appendChild(inp);
+  if(r.p){inp.placeholder="Pembangkit";var sg=el("div");sg.style.cssText="display:inline-flex;border-radius:12px;overflow:hidden;border:1px solid var(--line)";[["D","⬆ Depan"],["B","⬇ Belakang"]].forEach(function(o){var b=el("button",null,o[1]);var at=o[0]==="D"?i===0:i===S.rang.length-1;b.style.cssText="border:0;border-radius:0;padding:9px 8px;font-size:13px;font-weight:700;background:"+(at?"var(--blue)":"var(--inp)")+";color:"+(at?"#fff":"var(--tx)");b.onclick=function(){S.rang.splice(i,1);if(o[0]==="D")S.rang.unshift(r);else S.rang.push(r);save();renderAll()};sg.appendChild(b)});it.appendChild(sg)}
+  if(!r.p||r.cctv){
+   var c=el("div","cnt");
+   var mi=el("button",null,"−");mi.onclick=function(){if(r.c>0){r.c--;save();renderRang();renderOut()}};
+   var pl=el("button",null,"+");pl.onclick=function(){r.c++;save();renderRang();renderOut()};
+   c.appendChild(mi);c.appendChild(el("b",null,String(r.c)));c.appendChild(pl);c.appendChild(el("span","mut","CCTV"));
+   it.appendChild(c);
+   var t=el("button","tog "+(r.on?"on":"off"),r.on?"ON":"OFF");
+   t.onclick=function(){r.on=!r.on;save();renderRang();renderOut()};
+   if(r.c>0)it.appendChild(t);
+  }
+  var d=el("button","del","✕");d.title="Hapus";
+  var up=el("button","del","▲");up.style.color="var(--tx)";up.style.opacity=i===0?".3":"1";up.disabled=i===0;up.onclick=function(){var t=S.rang[i-1];S.rang[i-1]=r;S.rang[i]=t;save();renderAll()};
+  var dn=el("button","del","▼");dn.style.color="var(--tx)";dn.style.opacity=i===S.rang.length-1?".3":"1";dn.disabled=i===S.rang.length-1;dn.onclick=function(){var t=S.rang[i+1];S.rang[i+1]=r;S.rang[i]=t;save();renderAll()};
+  it.appendChild(up);it.appendChild(dn);
+  d.onclick=function(){if(r.p&&S.rang.filter(function(x){return x.p}).length<2){r.n=""}else{S.rang.splice(i,1)}if(!S.rang.length)S.rang=[mkR("")];save();renderAll()};
+  it.appendChild(d);
+  box.appendChild(it);
+ });
+}
+
+function statusRow(obj,onDel,editName){
+ var it=el("div","item");
+ if(editName){
+  var inp=el("input","nm");inp.value=obj.n;inp.placeholder="Seri kereta";
+  inp.oninput=function(){obj.n=inp.value.toUpperCase();inp.value=obj.n;save();renderOut()};
+  it.appendChild(inp);
+ }else{var nm=el("b","nm",obj.n||"(tanpa nama)");it.appendChild(nm)}
+ if(onDel){var d=el("button","del","✕");d.onclick=onDel;it.appendChild(d)}
+ var st=el("div","st");
+ ["ON","OFF","NIHIL","TIADA"].forEach(function(s){
+  var b=el("button",obj.m===s?"a-"+s:null,s);
+  b.onclick=function(){obj.m=s;save();renderMon();renderOut()};
+  st.appendChild(b);
+ });
+ it.appendChild(st);
+ return it;
+}
+function renderMon(){
+ var box=$("mon");box.textContent="";
+ S.rang.forEach(function(r){if(!(r.p||isP(r.n))||r.cctv){box.appendChild(statusRow(r,null,false))}});
+ S.extra.forEach(function(x,i){box.appendChild(statusRow(x,function(){S.extra.splice(i,1);save();renderMon();renderOut()},true))});
+}
+
+function renderKru(){
+ var box=$("kru");box.textContent="";
+ [["mas","Masinis"],["asmas","Asmas"],["kdr","KDR"],["tka","TKA"],["pamka","Pamka"]].forEach(function(k){
+  var key=k[0];
+  box.appendChild(el("label",null,k[1]));
+  if(Array.isArray(S.kru[key])){
+   var arr=S.kru[key];
+   arr.forEach(function(v,idx){
+    var rw=el("div","row");rw.style.marginBottom="6px";
+    var i=el("input");i.value=v;i.placeholder="Nama "+k[1]+(arr.length>1?" "+(idx+1):"");
+    i.oninput=function(){arr[idx]=i.value;save();renderOut()};
+    rw.appendChild(i);
+    if(arr.length>1){var d=el("button","del","✕");d.onclick=function(){arr.splice(idx,1);save();renderKru();renderOut()};rw.appendChild(d)}
+    box.appendChild(rw);
+   });
+   var ab=el("button","add","+ Tambah "+k[1]);ab.style.marginTop="2px";
+   ab.onclick=function(){arr.push("");save();renderKru();renderOut()};
+   box.appendChild(ab);
+  }else{
+   var i2=el("input");i2.value=S.kru[key]||"";
+   i2.oninput=function(){S.kru[key]=i2.value;save();renderOut()};
+   box.appendChild(i2);
+  }
+ });
+}
+
+function cn(s){s=String(s==null?"":s);var re=/^\s*(asisten\s+masinis|masinis|asmas|mas|kdr|tka|pamka)\b[\s.:\-]*/i;for(var i=0;i<3&&re.test(s);i++)s=s.replace(re,"");return s.trim()}
+function wd(c){return c===" "?0.28:(c===":"||c===".")?0.3:/[0-9]/.test(c)?0.55:/[A-Z]/.test(c)?0.66:0.52}
+function ind(p){var w=0;for(var i=0;i<p.length;i++)w+=wd(p[i]);return new Array(Math.round(w/0.28)+1).join(" ")}
+function kl(p,v,L){var ns=(Array.isArray(v)?v:[v]).map(function(x){return cn(x)}).filter(Boolean);if(!ns.length){L.push(p);return}if(ns.length===1){L.push(p+ns[0]);return}L.push(p.replace(/\s+$/,""));ns.forEach(function(nm){L.push("      - "+nm)})}
+function pad(s,n){while(s.length<n)s+=" ";return s}
+function report(){
+ var L=[];
+ L.push("*Selamat "+S.salam+"*");
+ L.push("Ijin melaporkan pamka "+S.ka+" (Relasi "+S.relasi+")");
+ L.push(fmtDate(S.tgl));
+ L.push("");
+ L.push("*Giat sebelum KA berangkat:*");
+ L.push("1. Pemeriksaan rangkaian");
+ L.push("2. Apel kru KA");
+ L.push("3. Boarding pelayanan naik penumpang");
+ L.push("");
+ L.push("*Susunan rangkaian :*");
+ L.push("Lok : "+S.lok);
+ var n=0,gen=[],fr=[],body=[];
+ S.rang.forEach(function(r){
+  if(!r.n.trim())return;
+  if(r.p||isP(r.n)){body.push("• "+r.n.trim()+(r.cctv?" : "+(r.c>0?r.c:"-")+" CCTV"+(r.c>0?" ( "+(r.on?"ON":"OFF")+" )":""):""));return}
+  var s=r.n+" : "+(r.c>0?r.c:"-")+" CCTV"+(r.c>0?" ( "+(r.on?"ON":"OFF")+" )":"");
+  if(isM(r.n)){body.push("• "+s)}else{n++;body.push(n+". "+s)}
+ });
+ fr.forEach(function(g){L.push("• "+g)});
+ body.forEach(function(b){L.push(b)});
+ gen.forEach(function(g){L.push("• "+g)});
+ L.push("");
+ L.push("*Keterangan :*");
+ var k=0;
+ S.rang.forEach(function(r){if(r.n.trim()&&(!(r.p||isP(r.n))||r.cctv)){k++;L.push(k+". "+r.n+"   : Layar Monitor "+r.m)}});
+ S.extra.forEach(function(x){if(x.n.trim()){k++;L.push(k+". "+x.n+"   : Layar Monitor "+x.m)}});
+ L.push("");
+ L.push("*Kru KA yang Berdinas :*");
+ L.push("1. Mas          : "+cn(S.kru.mas));
+ L.push("2. Asmas   : "+cn(S.kru.asmas));
+ kl("3. KDR        : ",S.kru.kdr,L);
+ kl("4. TKA        : ",S.kru.tka,L);
+ kl("5. Pamka   : ",S.kru.pamka,L);
+ L.push("");
+ L.push("*Terima Kasih*");
+ return L.join("\n");
+}
+function renderOut(){$("out").textContent=report();$("tglTxt").textContent=fmtDate(S.tgl)}
+function renderAll(){renderRang();renderMon();renderKru();renderOut()}
+
+$("salam").value=S.salam;$("tgl").value=S.tgl;$("ka").value=S.ka;$("relasi").value=S.relasi;$("lok").value=S.lok;
+$("salam").onchange=function(){S.salam=this.value;save();renderOut()};
+$("tgl").onchange=function(){S.tgl=this.value;save();renderOut()};
+["ka","relasi","lok"].forEach(function(f){$(f).oninput=function(){S[f]=this.value;save();renderOut()}});
+$("addR").onclick=function(){S.rang.push(mkR(""));save();renderAll();var ins=document.querySelectorAll("#rang .nm");if(ins.length)ins[ins.length-1].focus()};
+$("addP").onclick=function(){var r=mkR("");r.p=true;S.rang.push(r);save();renderAll();var ins=document.querySelectorAll("#rang .nm");if(ins.length)ins[ins.length-1].focus()};
+$("addM").onclick=function(){S.extra.push({id:nid(),n:"",m:"ON"});save();renderMon();renderOut();var ins=document.querySelectorAll("#mon input.nm");if(ins.length)ins[ins.length-1].focus()};
+
+$("copy").onclick=function(){
+ var t=report(),b=$("copy");
+ if(typeof saveToRiwayat=="function")saveToRiwayat("LAPORAN RANGKAIAN & CCTV KA",t);
+ function done(){b.textContent="✓ Tersalin";setTimeout(function(){b.textContent="Salin Laporan (WhatsApp)"},1800)}
+ function fb(){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");done()}catch(e){b.textContent="Gagal menyalin"}document.body.removeChild(a)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fb)}else fb();
+};
+
+/* Baca foto */
+var sampleP=null;
+function getSample(){if(!sampleP){sampleP=(window.claude&&window.claude.use)?window.claude.use("sample"):Promise.resolve(null)}return sampleP}
+async function baca(file){
+ var msg=$("msg");if(!file)return;
+ msg.textContent="Membaca foto…";
+ try{
+  var sm=await getSample();
+  if(!sm){msg.textContent="Pembacaan foto tidak tersedia (offline / belum diizinkan). Isi manual saja.";return}
+  var prompt='Ini foto data operasional Pamka kereta api (stamformasi / jadwal dinas kru / manifest). Ekstrak dan balas HANYA JSON tanpa teks lain dengan bentuk: {"ka":"nomor dan nama KA","relasi":"relasi","lok":"nomor lokomotif","rangkaian":["urutan seri kereta persis seperti di foto, termasuk pembangkit di posisi aslinya (tengah pun), mis. P01603, K108214, M108603"],"kru":{"mas":"","asmas":"","kdr":[""],"tka":[""],"pamka":[""]}} (kdr, tka, dan pamka berupa daftar nama, bisa lebih dari satu orang). Kosongkan string jika tidak tercantum. Tulis hanya nama orangnya tanpa sebutan jabatan seperti Mas, Asmas, KDR, TKA, Pamka. Jangan menebak.';
+  var res=await sm(prompt,{images:[file],cache:false});
+  var m=(res.text||"").match(/\{[\s\S]*\}/);
+  if(!m)throw new Error("format");
+  var j=JSON.parse(m[0]);
+  if(j.ka){S.ka=j.ka;$("ka").value=S.ka}
+  if(j.relasi){S.relasi=j.relasi;$("relasi").value=S.relasi}
+  if(j.lok){S.lok=j.lok;$("lok").value=S.lok}
+  if(j.rangkaian&&j.rangkaian.length){var all=j.rangkaian.map(function(n){return String(n).toUpperCase().replace(/\s+/g,"")});S.rang=all.map(function(x){var r=mkR(x);if(/^(KMP|MP)\d/.test(x))r.cctv=true;return r});if(!S.rang.some(function(r){return r.p})){var pr=mkR("");pr.p=true;S.rang.push(pr)}if(!S.rang.length)S.rang=[mkR("")];S.extra=[]}
+  if(j.kru){["mas","asmas"].forEach(function(k){S.kru[k]=cn(j.kru[k])});["kdr","tka","pamka"].forEach(function(k){var q=toArr(j.kru[k]).map(function(x){return cn(x)}).filter(Boolean);S.kru[k]=q.length?q:[""]});}
+  save();renderAll();
+  msg.textContent="Foto terbaca. Periksa kembali data sebelum menyalin.";
+ }catch(e){
+  msg.textContent=(e&&e.code==="not_granted")?"Izin pembacaan foto ditolak. Isi manual saja.":"Gagal membaca foto. Coba foto yang lebih jelas atau isi manual.";
+ }
+}
+$("cam").onchange=function(){baca(this.files[0]);this.value=""};
+$("gal").onchange=function(){baca(this.files[0]);this.value=""};
+
+renderAll();
+})();
+
+/* ================= LAPORAN CREW KA ================= */
+(function(){
+var root=document.getElementById("app-crew");
+var $=function(i){return root.querySelector("#"+i)};
+var data={pamka:[{n:"Febry RN / 72846",hp:"085862972697"}],kdr:[{n:"",hp:""}],tka:[{n:"",hp:""}],otc:[{n:"",hp:""}],prama:[{n:"",hp:""}]};
+var LBL={pamka:"PAMKA",kdr:"KDR",tka:"TKA",otc:"OTC",prama:"Prama/i"};
+
+function render(k){
+  var box=$(k+"List"),lbl=LBL[k];
+  box.innerHTML="";
+  data[k].forEach(function(p,i){
+    var d=document.createElement("div");d.className="person";
+    d.innerHTML='<div class="ph"><span>'+lbl+' '+(i+1)+'</span><button class="del" type="button">Hapus</button></div>'+
+      '<label>Nama / NIPP</label><input class="n">'+
+      '<label>No HP</label><input class="h" inputmode="tel">';
+    var n=d.querySelector(".n"),h=d.querySelector(".h");
+    n.value=p.n;h.value=p.hp;
+    n.oninput=function(){p.n=n.value;build()};
+    h.oninput=function(){p.hp=h.value;build()};
+    d.querySelector(".del").onclick=function(){data[k].splice(i,1);render(k);build()};
+    box.appendChild(d);
+  });
+}
+function addP(k){data[k].push({n:"",hp:""});render(k);build();
+  var ins=$(k+"List").querySelectorAll(".n");ins[ins.length-1].focus()}
+
+function tglParts(){
+  var v=$("tgl").value;if(!v)return{h:"",t:""};
+  var a=v.split("-"),d=new Date(+a[0],+a[1]-1,+a[2]);
+  return{h:HARI[d.getDay()],t:("0"+a[2]).slice(-2)+" "+BULAN[+a[1]-1]+" "+a[0]};
+}
+function noLn(hp){hp=hp.trim();return hp?"\n   *No : "+hp+"*":""}
+function blok(list){
+  return list.filter(function(p){return p.n.trim()||p.hp.trim()}).map(function(p){
+    return "   *"+p.n.trim()+"*"+noLn(p.hp);
+  }).join("\n");
+}
+function build(){
+  var t=tglParts(),jam=$("jam").value.replace(":",".");
+  $("tglinfo").textContent=t.h?t.h+", "+t.t:"";
+  var s="*Laporan Pamka Daop 4 SM* \n\n"+
+  "NO KA        : "+$("noka").value.trim()+"\n"+
+  "NAMA KA : "+$("namaka").value.trim()+"\n"+
+  "Hari            : "+t.h+"\n"+
+  "Tgl              : "+t.t+"\n"+
+  "Jam Brkt   : "+jam+" WIB\n"+
+  "RELASI      : "+$("relasi").value.trim()+"\n\n"+
+  "*CREW KA*\n"+
+  "1. PAMKA/NIPP :\n"+blok(data.pamka)+"\n   \n"+
+  "2. KDR/NIPP :\n"+blok(data.kdr)+"\n\n"+
+  "3. TKA  :\n"+blok(data.tka)+"\n\n"+
+  "4. OTC   :\n"+blok(data.otc)+"\n   \n\n"+
+  "5. PRAMA/I :\n"+blok(data.prama)+"\n\n   \n  \n  \n"+
+  "Demikian ump tks.";
+  rend(t,jam);return s;
+}
+function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function rend(t,jam){
+  var rows=[['NO KA',$('noka').value],['NAMA KA',$('namaka').value],['Hari',t.h],['Tgl',t.t],['Jam Brkt',jam?jam+' WIB':''],['RELASI',$('relasi').value]];
+  var h='<div class="pt">Laporan Pamka Daop 4 SM</div><div class="tbl">';
+  rows.forEach(function(r){h+='<span>'+r[0]+'</span><span>:</span><span>'+esc(r[1].trim())+'</span>'});
+  h+='</div><div class="pt">CREW KA</div>';
+  function nm(n,hp){hp=hp.trim();n=n.trim();var a=[];if(n)a.push(n);if(hp)a.push('No : '+hp);return a}
+  function pr(l){return l.map(function(p){return nm(p.n,p.hp)})}
+  function sec(no,jd,persons){
+    h+='<div class="sec"><div class="sh">'+no+'. '+jd+' :</div>';
+    persons.forEach(function(lines){if(lines.length){h+='<div class="pg">';lines.forEach(function(x){h+='<div class="pn">'+esc(x)+'</div>'});h+='</div>'}});
+    h+='</div>';
+  }
+  sec(1,'PAMKA/NIPP',pr(data.pamka));
+  sec(2,'KDR/NIPP',pr(data.kdr));
+  sec(3,'TKA',pr(data.tka));
+  sec(4,'OTC',pr(data.otc));
+  sec(5,'PRAMA/I',pr(data.prama));
+  h+='<div class="pt ft">Demikian ump tks.</div>';
+  $('out').innerHTML=h;
+}
+function salin(){
+  var s=build(),b=$("copyBtn");
+  if(typeof saveToRiwayat=="function")saveToRiwayat("LAPORAN CREW KA",s);
+  function ok(){b.textContent="Tersalin";b.classList.add("ok");setTimeout(function(){b.textContent="Salin Laporan (WhatsApp)";b.classList.remove("ok")},1800)}
+  function fb(){var ta=document.createElement("textarea");ta.value=s;document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");ok()}catch(e){b.textContent="Gagal, salin manual dari preview"}document.body.removeChild(ta)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(ok,fb)}else{fb()}
+}
+["noka","namaka","tgl","jam","relasi"].forEach(function(i){$(i).addEventListener("input",build)});
+root.querySelectorAll("[data-add]").forEach(function(b){b.onclick=function(){addP(b.dataset.add)}});
+$("copyBtn").onclick=salin;
+
+function kecil(file){return new Promise(function(res,rej){var im=new Image(),u=URL.createObjectURL(file);im.onload=function(){var s=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?res(b):rej(new Error('gagal memproses gambar'))},'image/jpeg',0.85)};im.onerror=function(){rej(new Error('gambar tidak bisa dibuka'))};im.src=u})}
+function st(t){$('fotoStatus').textContent=t}
+var PROMPT='Ini foto dokumen dinas perjalanan KA. Ekstrak datanya dan balas HANYA dengan JSON valid tanpa teks lain, bentuk: {"noka":"","namaka":"","tanggal":"YYYY-MM-DD","jam":"HH:MM","relasi":"","pamka":[{"nama":"","hp":""}],"kdr":[{"nama":"","hp":""}],"tka":[{"nama":"","hp":""}],"otc":[{"nama":"","hp":""}],"prama":[{"nama":"","hp":""}]}. Aturan penting: PAMKA dan Pengawalan adalah hal yang sama, masukkan ke "pamka" dan JANGAN PERNAH memasukkannya ke "prama". PRAMA/I (pramugara/pramugari) adalah kategori yang berbeda dari PAMKA. Masukkan ke "prama" hanya orang yang jelas berlabel Prama, Pramugara, atau Pramugari, dan ke "otc" hanya yang jelas berlabel OTC. Jika di foto tidak ada nama OTC atau Prama/i, kosongkan dengan satu objek bernama kosong. Isi nama dengan format Nama / NIPP. Jam format 24 jam. Isi string kosong jika data tidak ada di foto, jangan menebak.';
+function v(id,x){if(x&&String(x).trim())$(id).value=String(x).trim()}
+function isi(d){
+  v('noka',d.noka);v('namaka',d.namaka);v('tgl',d.tanggal);v('jam',d.jam);v('relasi',d.relasi);
+  ['pamka','kdr','tka','otc','prama'].forEach(function(k){
+    var a=(Array.isArray(d[k])?d[k]:(d[k]&&typeof d[k]==='object'?[d[k]]:[])).filter(function(x){return x&&((x.nama||'').trim()||(x.hp||'').trim())}).map(function(x){return{n:(x.nama||'').trim(),hp:(x.hp||'').trim()}});
+    if(a.length){data[k]=a;render(k)}else if(k==='otc'||k==='prama'){data[k]=[{n:'',hp:''}];render(k)}
+  });
+  build();
+}
+async function baca(file){
+  if(!file)return;
+  st('Membaca foto...');
+  try{
+    var sample=window.claude&&await window.claude.use('sample');
+    if(!sample){st('Fitur baca foto tidak tersedia di tampilan ini. Isi manual.');return}
+    var blob=await kecil(file);
+    var d=await sample.json(PROMPT,{images:[blob],cache:false});
+    isi(d);st('Selesai. Periksa kembali datanya sebelum disalin.');
+  }catch(e){
+    st(e&&e.code==='not_granted'?'Izin ditolak, isi data secara manual.':'Gagal membaca foto'+(e&&e.message?': '+e.message:'')+'. Isi manual.');
+  }
+}
+$('bCam').onclick=function(){$('fCam').click()};
+$('bGal').onclick=function(){$('fGal').click()};
+['fCam','fGal'].forEach(function(id){$(id).onchange=function(e){var f=e.target.files[0];e.target.value='';baca(f)}});
+var now=new Date();
+$("tgl").value=now.getFullYear()+"-"+("0"+(now.getMonth()+1)).slice(-2)+"-"+("0"+now.getDate()).slice(-2);
+["pamka","kdr","tka","otc","prama"].forEach(function(k){render(k)});build();
+})();
   </script>
 </body>
 </html>
