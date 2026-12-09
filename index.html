@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>e-Laporan & e-Buku Saku POLSUSKA</title>
+  <style>
+    :root {
+      --bg-deep: #091624;
+      --bg-navy: #10253a;
+      --card-top: #183654;
+      --card-bot: #0e2236;
+      --gold: #f5c451;
+      --gold-dark: #c99326;
+      --orange: #f26522;
+      --orange-dark: #c8470a;
+      --blue-obvit: #2563eb;
+      --text-main: #ffffff;
+      --text-muted: #b4c6d8;
+      --border-gold: rgba(245, 196, 81, 0.55);
+      --border-orange: rgba(242, 101, 34, 0.78);
+      --border-blue: rgba(96, 165, 250, 0.75);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at top center, #15324e 0%, var(--bg-deep) 72%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 88px;
+    }
+
+    /* ================= HEADER ================= */
+    .app-header {
+      background: linear-gradient(180deg, #0b1c2d 0%, #122940 100%);
+      padding: 12px 14px;
+      border-bottom: 2px solid var(--gold-dark);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+
+    .header-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .logo-slot {
+      width: 60px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .logo-slot img {
+      max-width: 100%;
+      max-height: 46px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .header-center {
+      text-align: center;
+      flex: 1;
+    }
+
+    .header-center h1 {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      line-height: 1.05;
+      color: #ffffff;
+    }
+
+    .header-center .sub-daop {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: #e2e8f0;
+      margin-top: 2px;
+    }
+
+    .header-center .sub-app {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-top: 1px;
+    }
+
+    /* ================= CONTAINER & VIEWS ================= */
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 14px 14px 20px;
+    }
+
+    .view {
+      display: none;
+      animation: fadeIn 0.2s ease-out;
+    }
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= BANNER BERANDA ================= */
+    .hero-banner {
+      position: relative;
+      background: linear-gradient(125deg, #163350 0%, #0d2136 55%, #091726 100%);
+      border: 1.5px solid rgba(148, 185, 224, 0.35);
+      border-radius: 18px;
+      padding: 16px 14px 14px 16px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.18);
+      min-height: 168px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-art-bg {
+      position: absolute;
+      inset: 0;
+      background-position: right center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      opacity: 0.85;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-gradient-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(11, 27, 43, 0.94) 0%, rgba(11, 27, 43, 0.68) 54%, rgba(11, 27, 43, 0.14) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .hero-text-area {
+      position: relative;
+      z-index: 3;
+      max-width: 62%;
+    }
+
+    .hero-title {
+      font-size: 17.5px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+    }
+
+    .hero-line {
+      width: 76px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--orange), var(--gold), transparent);
+      border-radius: 2px;
+      margin: 6px 0 8px;
+    }
+
+    .hero-unit {
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.32;
+      color: #f8fafc;
+    }
+
+    .hero-badge {
+      position: relative;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(8, 19, 31, 0.88);
+      border: 1px solid rgba(245, 196, 81, 0.45);
+      padding: 6px 12px;
+      border-radius: 20px;
+      margin-top: 14px;
+      width: fit-content;
+      cursor: pointer;
+    }
+
+    .hero-badge-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--orange), var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: bold;
+      color: #091624;
+    }
+
+    .hero-badge span {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    /* ================= 3D MENU CARDS ================= */
+    .menu-card-3d {
+      position: relative;
+      background: linear-gradient(180deg, var(--card-top) 0%, var(--card-bot) 100%);
+      border-radius: 20px;
+      padding: 16px 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.16);
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+
+    .menu-card-3d:active {
+      transform: scale(0.984);
+    }
+
+    .card-laporan {
+      border: 2px solid var(--border-orange);
+    }
+
+    .card-obvit-box {
+      border: 2px solid var(--border-blue);
+    }
+
+    .card-saku {
+      border: 2px solid var(--border-gold);
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .icon-3d-wrap {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.5));
+    }
+
+    .card-info h2 {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      background: linear-gradient(180deg, #ffe082 0%, #e5a93b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 2px;
+    }
+
+    .card-info .card-sub {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .bullet-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 8px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .bullet-list-single {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .bullet-item::before {
+      content: "• ";
+      color: var(--gold);
+      font-weight: bold;
+    }
+
+    .btn-pill-3d {
+      width: 84%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 30px;
+      border: none;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .btn-pill-orange {
+      background: linear-gradient(180deg, #ff7e36 0%, #d94e0c 100%);
+      box-shadow: 0 5px 14px rgba(242, 101, 34, 0.45), inset 0 1px 1px rgba(255,255,255,0.45);
+    }
+
+    .btn-pill-blue {
+      background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+      box-shadow: 0 5px 14px rgba(37, 99, 235, 0.45), inset 0 1px 1px rgba(255,255,255,0.45);
+    }
+
+    .btn-pill-gold {
+      background: linear-gradient(180deg, #e5b54f 0%, #b58222 100%);
+      box-shadow: 0 5px 14px rgba(212, 162, 56, 0.4), inset 0 1px 1px rgba(255,255,255,0.45);
+    }
+
+    /* ================= HEADER HALAMAN SUB ================= */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .section-header h2 {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .btn-back-small {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #fff;
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .submenu-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .submenu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .sub-menu-btn {
+      background: #10253a;
+      border: 1.5px solid rgba(255,255,255,0.14);
+      border-radius: 12px;
+      padding: 10px 8px;
+      color: #e2e8f0;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 58px;
+    }
+
+    .sub-menu-btn.active {
+      background: linear-gradient(180deg, #f5c451 0%, #d49b1a 100%);
+      color: #091624;
+      border-color: #fff3b0;
+      font-weight: 900;
+    }
+
+    .dark-card {
+      background: linear-gradient(180deg, #16314c 0%, #0e2134 100%);
+      border: 1.5px solid rgba(255,255,255,0.15);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .dark-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .dark-card-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .btn-reset-mini {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fca5a5;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 10px;
+      font-size: 13.5px;
+      background: #081522;
+      color: #ffffff;
+    }
+
+    textarea.form-control {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .photo-upload-box {
+      display: block;
+      border: 1.5px dashed rgba(245, 196, 81, 0.5);
+      border-radius: 12px;
+      padding: 13px;
+      text-align: center;
+      background: rgba(8, 21, 34, 0.75);
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .photo-preview {
+      margin: 10px auto 0;
+      max-width: 100%;
+      max-height: 180px;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-action {
+      border: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-copy {
+      background: linear-gradient(180deg, #255380, #163350);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+
+    .btn-wa {
+      background: linear-gradient(180deg, #22c55e, #15803d);
+      color: #fff;
+    }
+
+    .interactive-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .main-tab-box {
+      background: linear-gradient(180deg, #132b42 0%, #0b1b2b 100%);
+      border: 1.5px solid rgba(255,255,255,0.14);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .main-tab-box .tab-code {
+      font-size: 15px;
+      font-weight: 900;
+      display: block;
+    }
+
+    .main-tab-box .tab-desc {
+      font-size: 10.5px;
+      opacity: 0.85;
+      margin-top: 2px;
+      display: block;
+    }
+
+    .main-tab-box.active-tab {
+      background: linear-gradient(180deg, #ff7e36 0%, #c8470a 100%);
+      border-color: #ffb38a;
+      color: #ffffff;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid rgba(245, 196, 81, 0.45);
+      border-radius: 12px;
+      font-size: 13.5px;
+      background: #081522;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .doc-item {
+      background: linear-gradient(180deg, #16314c 0%, #0f2338 100%);
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .doc-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    .badge-perdir {
+      background: rgba(242, 101, 34, 0.25);
+      color: #ff9e6d;
+      border: 1px solid rgba(242, 101, 34, 0.5);
+    }
+
+    .badge-sop {
+      background: rgba(245, 196, 81, 0.2);
+      color: var(--gold);
+      border: 1px solid rgba(245, 196, 81, 0.45);
+    }
+
+    .doc-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #081420;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      justify-content: space-around;
+      z-index: 70;
+    }
+
+    .nav-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      border-top: 3px solid transparent;
+      padding: 8px 4px 10px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: #ffffff;
+      background: rgba(255,255,255,0.06);
+      border-top-color: var(--orange);
+    }
+
+    .nav-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 12, 20, 0.8);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: #12283e;
+      border-top: 2px solid var(--gold);
+      width: 100%;
+      max-width: 540px;
+      max-height: 84vh;
+      border-radius: 22px 22px 0 0;
+      padding: 20px 18px 30px;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      margin-bottom: 14px;
+    }
+
+    .btn-close {
+      background: rgba(255,255,255,0.12);
+      border: none;
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-body {
+      font-size: 13.5px;
+      color: #e2e8f0;
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: #091624;
+      padding: 9px 18px;
+      border-radius: 24px;
+      font-size: 12.5px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <!-- Kiri: File Gambar Terpisah Logo KAI -->
+      <div class="logo-slot">
+        <img src="logo-kai.png" alt="Logo KAI" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <svg viewBox="0 0 130 56" width="56" height="32" style="display:none;">
+          <path d="M6 8 H22 V25 L38 8 H56 L36 27 L57 48 H39 L22 30 V48 H6 Z" fill="#ffffff"/>
+          <path d="M68 8 H85 L103 48 H87 L83 39 H66 L62 48 H47 Z M70 28 H79 L75 18 Z" fill="#f26522"/>
+          <rect x="106" y="8" width="16" height="40" fill="#ffffff"/>
+          <path d="M44 45 L125 18 L125 23 L48 48 Z" fill="#f26522"/>
+        </svg>
+      </div>
+
+      <!-- Tengah: Judul -->
+      <div class="header-center">
+        <h1>POLSUSKA</h1>
+        <div class="sub-daop" id="headerDaop">DAOP 4 SEMARANG</div>
+        <div class="sub-app">e-Laporan & e-Buku Saku</div>
+      </div>
+
+      <!-- Kanan: File Gambar Terpisah Emblem Kepolisian Khusus -->
+      <div class="logo-slot">
+        <img src="logo-polsuska.png" alt="Logo Kepolisian Khusus" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <svg viewBox="0 0 100 112" width="44" height="48" style="display:none;">
+          <defs>
+            <linearGradient id="shieldGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffe66d"/>
+              <stop offset="100%" stop-color="#d49b1a"/>
+            </linearGradient>
+          </defs>
+          <path d="M50 4 L90 18 L86 68 C84 88 68 102 50 108 C32 102 16 88 14 68 L10 18 Z" fill="#111827" stroke="url(#shieldGold)" stroke-width="4.5"/>
+          <path d="M27 50 A23 23 0 0 1 73 50 Z" fill="#dc2626"/>
+          <path d="M27 50 A23 23 0 0 0 73 50 Z" fill="#ffffff"/>
+          <path d="M50 22 L50 74 M39 32 C39 44 44 47 50 47 C56 47 61 44 61 32 M46 66 H54 V76 H46 Z" stroke="url(#shieldGold)" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <rect x="20" y="75" width="60" height="15" rx="3" fill="#fef08a" stroke="#111827" stroke-width="1.5"/>
+          <text x="50" y="82" font-size="5.5" font-weight="900" text-anchor="middle" fill="#111827">KEPOLISIAN</text>
+          <text x="50" y="88" font-size="5.5" font-weight="900" text-anchor="middle" fill="#111827">KHUSUS</text>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ================= 1. BERANDA UTAMA ================= -->
+    <section id="viewHome" class="view active">
+      <div class="hero-banner">
+        <div class="hero-art-bg" id="heroArtBg"></div>
+        <div class="hero-gradient-scrim"></div>
+
+        <div class="hero-text-area">
+          <div class="hero-title">SELAMAT BERTUGAS</div>
+          <div class="hero-line"></div>
+          <div class="hero-unit" id="bannerUnit">POLSUSKA DAOP 4<br>SEMARANG</div>
+        </div>
+
+        <div class="hero-badge" onclick="switchNav('viewProfil')">
+          <div class="hero-badge-dot">&#9733;</div>
+          <span id="bannerPetugas">Febry R. Nugroho - NIPP. 72846</span>
+        </div>
+      </div>
+
+      <div class="menu-card-3d card-laporan" onclick="switchNav('viewLaporan')">
+        <div class="card-top-row">
+          <div class="icon-3d-wrap">
+            <svg viewBox="0 0 90 90" width="76" height="76">
+              <rect x="14" y="16" width="54" height="62" rx="10" fill="#d94e0c" stroke="#ff9e6d" stroke-width="2"/>
+              <rect x="20" y="14" width="42" height="58" rx="6" fill="#f8fafc"/>
+              <rect x="33" y="9" width="16" height="9" rx="3" fill="#94a3b8"/>
+              <line x1="26" y1="28" x2="55" y2="28" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+              <line x1="26" y1="39" x2="55" y2="39" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+              <line x1="26" y1="50" x2="48" y2="50" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="card-info">
+            <h2>e-LAPORAN</h2>
+            <div class="card-sub">Pelaporan OPKA & OBVIT</div>
+            <div class="bullet-grid">
+              <div class="bullet-item">Halaman OPKA</div>
+              <div class="bullet-item">Halaman OBVIT</div>
+            </div>
+          </div>
+        </div>
+        <button class="btn-pill-3d btn-pill-orange">BUKA MENU LAPORAN &rsaquo;</button>
+      </div>
+
+      <div class="menu-card-3d card-saku" onclick="switchNav('viewBukuSaku')">
+        <div class="card-top-row">
+          <div class="icon-3d-wrap">
+            <svg viewBox="0 0 90 90" width="76" height="76">
+              <rect x="16" y="16" width="54" height="58" rx="10" fill="#b58222" stroke="#ffe082" stroke-width="2"/>
+              <rect x="18" y="12" width="46" height="60" rx="6" fill="#1e3a5f" stroke="#93c5fd" stroke-width="1.5"/>
+              <polygon points="44,22 55,26 53,40 44,46 35,40 33,26" fill="#facc15" stroke="#111827" stroke-width="1"/>
+              <text x="44" y="55" font-size="6.5" font-weight="900" text-anchor="middle" fill="#fde047">POLSUSKA</text>
+            </svg>
+          </div>
+          <div class="card-info">
+            <h2>e-BUKU SAKU</h2>
+            <div class="card-sub">Pedoman PERDIR & SOP</div>
+            <div class="bullet-list-single">
+              <div class="bullet-item">Peraturan Direksi (PERDIR)</div>
+              <div class="bullet-item">SOP Pengamanan POLSUSKA</div>
+            </div>
+          </div>
+        </div>
+        <button class="btn-pill-3d btn-pill-gold">BUKA BUKU SAKU &rsaquo;</button>
+      </div>
+    </section>
+
+    <!-- ================= 2. HALAMAN MENU e-LAPORAN ================= -->
+    <section id="viewLaporan" class="view">
+      <div class="section-header">
+        <h2>e-Laporan POLSUSKA</h2>
+        <button class="btn-back-small" onclick="switchNav('viewHome')">&larr; Beranda</button>
+      </div>
+
+      <div class="menu-card-3d card-laporan" onclick="openCategoryPage('OPKA')">
+        <div class="card-top-row">
+          <div class="icon-3d-wrap" style="font-size:44px;">&#128646;</div>
+          <div class="card-info">
+            <h2>OPKA</h2>
+            <div class="card-sub">Pengawalan & Operasi KA</div>
+            <div class="bullet-list-single">
+              <div class="bullet-item">Rangkaian & CCTV</div>
+              <div class="bullet-item">Crew KA</div>
+              <div class="bullet-item">Kejadian di Atas KA</div>
+            </div>
+          </div>
+        </div>
+        <button class="btn-pill-3d btn-pill-orange">MASUK HALAMAN OPKA &rsaquo;</button>
+      </div>
+
+      <div class="menu-card-3d card-obvit-box" onclick="openCategoryPage('OBVIT')">
+        <div class="card-top-row">
+          <div class="icon-3d-wrap" style="font-size:44px;">&#128737;</div>
+          <div class="card-info">
+            <h2>OBVIT</h2>
+            <div class="card-sub">Objek Vital, Stasiun & Jalur</div>
+            <div class="bullet-list-single">
+              <div class="bullet-item">Pam Jalur</div>
+              <div class="bullet-item">Pamsta</div>
+              <div class="bullet-item">Lapsus Pamsta</div>
+            </div>
+          </div>
+        </div>
+        <button class="btn-pill-3d btn-pill-blue">MASUK HALAMAN OBVIT &rsaquo;</button>
+      </div>
+    </section>
+
+    <!-- ================= 3. HALAMAN KHUSUS OPKA & OBVIT ================= -->
+    <section id="viewCategoryPage" class="view">
+      <div class="section-header">
+        <h2 id="categoryPageTitle">HALAMAN OPKA</h2>
+        <button class="btn-back-small" onclick="switchNav('viewLaporan')">&larr; e-Laporan</button>
+      </div>
+
+      <div class="submenu-label">
+        <span>Pilih Menu Format Laporan:</span>
+        <span id="activeSubIndicator" style="color:#ffffff;">-</span>
+      </div>
+
+      <div class="submenu-grid" id="laporanPills"></div>
+      <div id="laporanFormContainer"></div>
+    </section>
+
+    <!-- ================= 4. HALAMAN e-BUKU SAKU ================= -->
+    <section id="viewBukuSaku" class="view">
+      <div class="section-header">
+        <h2>e-Buku Saku POLSUSKA</h2>
+        <button class="btn-back-small" onclick="switchNav('viewHome')">&larr; Beranda</button>
+      </div>
+      <input type="text" class="search-box" id="searchSaku" placeholder="Cari judul PERDIR atau SOP..." onkeyup="renderBukuSaku()">
+      <div class="interactive-tabs">
+        <button class="main-tab-box active-tab" id="tabPerdir" onclick="switchSakuTab('PERDIR')">
+          <span class="tab-code">PERDIR (2)</span>
+          <span class="tab-desc">Peraturan Direksi</span>
+        </button>
+        <button class="main-tab-box" id="tabSop" onclick="switchSakuTab('SOP')">
+          <span class="tab-code">SOP (15)</span>
+          <span class="tab-desc">Standar Operasional</span>
+        </button>
+      </div>
+      <div id="bukuSakuList"></div>
+    </section>
+
+    <!-- ================= 5. RIWAYAT LAPORAN ================= -->
+    <section id="viewRiwayat" class="view">
+      <div class="section-header">
+        <h2>Riwayat Laporan</h2>
+        <button class="btn-back-small" onclick="clearRiwayat()">Hapus Semua</button>
+      </div>
+      <div id="riwayatList"></div>
+    </section>
+
+    <!-- ================= 6. PROFIL PERSONIL ================= -->
+    <section id="viewProfil" class="view">
+      <div class="section-header">
+        <h2>Profil & Gambar Banner</h2>
+        <button class="btn-back-small" onclick="switchNav('viewHome')">&larr; Beranda</button>
+      </div>
+      <div class="dark-card">
+        <div class="dark-card-title">Gambar Banner Beranda (Lokal)</div>
+        <div class="form-group">
+          <label class="photo-upload-box">
+            <span>&#128444; Pilih Gambar 3D dari HP / Galeri</span>
+            <input type="file" accept="image/*" style="display:none" onchange="uploadBannerImage(this)">
+          </label>
+        </div>
+        <div class="dark-card-title" style="margin-top:16px;">Identitas Petugas</div>
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" class="form-control" id="setNama" placeholder="Febry R. Nugroho">
+        </div>
+        <div class="form-group">
+          <label>NIPP</label>
+          <input type="text" class="form-control" id="setNipp" placeholder="72846">
+        </div>
+        <div class="form-group">
+          <label>Wilayah / Daop</label>
+          <input type="text" class="form-control" id="setWilayah" value="Daop 4 Semarang">
+        </div>
+        <button class="btn-pill-3d btn-pill-orange" style="width:100%; margin-top:8px;" onclick="saveSettings()">Simpan Pengaturan</button>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="navHome" onclick="switchNav('viewHome')">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L4 9v12h5v-7h6v7h5V9z"/></svg>
+      <span>Beranda</span>
+    </button>
+    <button class="nav-btn" id="navRiwayat" onclick="switchNav('viewRiwayat')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+      <span>Riwayat Laporan</span>
+    </button>
+    <button class="nav-btn" id="navDokumen" onclick="switchNav('viewBukuSaku')">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+      <span>Dokumen</span>
+    </button>
+    <button class="nav-btn" id="navProfil" onclick="switchNav('viewProfil')">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg>
+      <span>Profil Personil</span>
+    </button>
+  </nav>
+
+  <div class="modal-overlay" id="modalDoc" onclick="if(event.target.id==='modalDoc') this.classList.remove('active')">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <span class="doc-badge" id="modalDocBadge">SOP</span>
+          <h3 id="modalDocTitle" style="font-size:16px; color:#fff; margin-top:4px;">Judul Dokumen</h3>
+        </div>
+        <button class="btn-close" onclick="document.getElementById('modalDoc').classList.remove('active')">&#10005;</button>
+      </div>
+      <div class="modal-body" id="modalDocContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Tersimpan!</div>
+
+  <script>
+    // Nama file gambar terpisah di folder yang sama dengan index.html
+    const HERO_3D_IMAGE_URL = "banner-3d.jpg";
+
+    function applyBannerImage() {
+      const savedImg = localStorage.getItem("polsuska_banner_img");
+      const src = savedImg || HERO_3D_IMAGE_URL;
+      const el = document.getElementById("heroArtBg");
+      el.style.backgroundImage = src ? `url('${src}')` : "none";
+    }
+
+    function uploadBannerImage(input) {
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = e => {
+          try {
+            localStorage.setItem("polsuska_banner_img", e.target.result);
+            applyBannerImage();
+            showToast("Gambar banner diperbarui!");
+          } catch (err) {
+            showToast("Ukuran gambar terlalu besar untuk penyimpanan lokal");
+          }
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    const dataBukuSaku = [
+      { id: 'perdir-1', kategori: 'PERDIR', judul: 'Perdir Pakaian Dinas Pekerja 2018', isi: '[Kerangka Materi - Siap Diisi]\n\nPokok Pengaturan:\n1. Jenis Pakaian Dinas Harian (PDH), Pakaian Dinas Lapangan (PDL), dan atribut resmi POLSUSKA.\n2. Ketentuan pemakaian baret oranye, kopel, tanda pangkat, serta ID Card.\n3. Tata tertib kerapihan selama berdinas.' },
+      { id: 'perdir-2', kategori: 'PERDIR', judul: 'Perdir Tentang Premi Awak Sarana Perkeretaapian', isi: '[Kerangka Materi - Siap Diisi]\n\nPokok Pengaturan:\n1. Kriteria petugas pengawalan KA (Pamka) dan Awak Sarana yang berhak menerima premi.\n2. Perhitungan lintas, jam dinas, dan kelengkapan administrasi Surat Tugas.' },
+      { id: 'sop-1', kategori: 'SOP', judul: 'SOP Aset Jalur 2013', isi: '[Kerangka Materi - Siap Diisi]\n\nPengawasan batas Rumaja, Rumija, dan Ruwasja serta penanganan gangguan aset jalur KA.' },
+      { id: 'sop-2', kategori: 'SOP', judul: 'SOP dan Handling Complaint Daop 4 Semarang', isi: '[Kerangka Materi - Siap Diisi]\n\nLangkah penanganan keluhan penumpang secara humanis dan tegas di wilayah Daop 4 Semarang.' },
+      { id: 'sop-3', kategori: 'SOP', judul: 'SOP Grup WA Kru KA', isi: '[Kerangka Materi - Siap Diisi]\n\nEtika komunikasi dan standar pelaporan operasional di grup koordinasi Kru KA.' },
+      { id: 'sop-4', kategori: 'SOP', judul: 'SOP Lost and Found', isi: '[Kerangka Materi - Siap Diisi]\n\nProsedur pengamanan, pencatatan, dan serah terima barang tertinggal milik penumpang.' },
+      { id: 'sop-5', kategori: 'SOP', judul: 'SOP Pam Jalur', isi: '[Kerangka Materi - Siap Diisi]\n\nPatroli titik rawan pelemparan, pencurian prasarana, perlintasan liar, dan Polmas sekitar jalur.' },
+      { id: 'sop-6', kategori: 'SOP', judul: 'SOP Pam Sta 2018', isi: '[Kerangka Materi - Siap Diisi]\n\nKetentuan penjagaan, pengaturan, dan sterilisasi area stasiun.' },
+      { id: 'sop-7', kategori: 'SOP', judul: 'SOP Pam Sta New 2022', isi: '[Kerangka Materi - Siap Diisi]\n\nPembaruan prosedur pengamanan stasiun, timbang terima regu, dan pengawalan KA datang/berangkat.' },
+      { id: 'sop-8', kategori: 'SOP', judul: 'SOP Pedoman Pelayanan Penumpang', isi: '[Kerangka Materi - Siap Diisi]\n\nStandar pelayanan keamanan, penertiban larangan merokok, dan penanganan penumpang bermasalah.' },
+      { id: 'sop-9', kategori: 'SOP', judul: 'SOP Pemeriksaan Bersama Sebelum KA Berangkat', isi: '[Kerangka Materi - Siap Diisi]\n\nPengecekan rangkaian bersama Kondektur, TKA, dan OTC sebelum KA diberangkatkan.' },
+      { id: 'sop-10', kategori: 'SOP', judul: 'SOP Pemeriksaan Bersama', isi: '[Kerangka Materi - Siap Diisi]\n\nKoordinasi lintas unit dalam pemeriksaan kesiapan operasi sarana dan fasilitas keamanan.' },
+      { id: 'sop-11', kategori: 'SOP', judul: 'SOP Penanganan Keadaan Darurat', isi: '[Kerangka Materi - Siap Diisi]\n\nTindakan Pertama di Tempat Kejadian Perkara (TPTKP), evakuasi, dan koordinasi kewilayahan.' },
+      { id: 'sop-12', kategori: 'SOP', judul: 'SOP Perihal CCTV Mei 2019 (Perubahan atas Perdir SOP PIDS dan CCTV)', isi: '[Kerangka Materi - Siap Diisi]\n\nPerubahan aturan pengawasan dan prosedur penarikan data rekaman CCTV.' },
+      { id: 'sop-13', kategori: 'SOP', judul: 'SOP PIDS dan CCTV Tahun 2015', isi: '[Kerangka Materi - Siap Diisi]\n\nKetentuan dasar pengecekan perangkat PIDS dan CCTV pada sarana kereta api.' },
+      { id: 'sop-14', kategori: 'SOP', judul: 'SOP Tanggap Darurat Gangguan OPKA', isi: '[Kerangka Materi - Siap Diisi]\n\nPengamanan saat terjadi rintangan jalan (rinja), anjlokan, atau gangguan perjalanan KA.' },
+      { id: 'sop-15', kategori: 'SOP', judul: 'SOP Teknis Pengelolaan CCTV KA di Wilayah Daop 4 SM', isi: '[Kerangka Materi - Siap Diisi]\n\nPetunjuk teknis pengecekan NVR dan kamera per kereta di wilayah Daop 4 Semarang.' }
+    ];
+
+    const strukturLaporan = {
+      OPKA: [
+        {
+          id: 'opka_cctv', icon: '&#128249;', label: 'Rangkaian & CCTV', judul: 'LAPORAN RANGKAIAN & CCTV KA',
+          fields: [
+            { id: 'ka', label: 'Nama & Nomor KA', placeholder: 'Contoh: KA 27 Muria' },
+            { id: 'relasi', label: 'Relasi', placeholder: 'Contoh: SMT - GMR' },
+            { id: 'tanggal', label: 'Hari / Tanggal', type: 'date' },
+            { id: 'rangkaian', label: 'Susunan Rangkaian & Status CCTV', type: 'textarea', placeholder: 'K1 0 18 01 (CCTV Hidup 2/2)...' },
+            { id: 'keterangan', label: 'Keterangan', placeholder: 'Aman terkendali' }
+          ]
+        },
+        {
+          id: 'opka_crew', icon: '&#128110;', label: 'Crew KA', judul: 'LAPORAN CREW DINAS KA',
+          fields: [
+            { id: 'ka', label: 'Nama & Nomor KA', placeholder: 'Contoh: KA 30B Argo Anjasmoro' },
+            { id: 'relasi', label: 'Relasi', placeholder: 'Contoh: GMR - SMT' },
+            { id: 'tanggal', label: 'Hari / Tanggal', type: 'date' },
+            { id: 'masinis', label: 'Masinis & Asisten Masinis', placeholder: 'Nama Masinis / Ass. Masinis' },
+            { id: 'kondektur', label: 'Kondektur & TKA', placeholder: 'Nama Kondektur / TKA' },
+            { id: 'layanan', label: 'OTC & Prama/i', placeholder: 'Daftar petugas OTC & Prama/i' }
+          ]
+        },
+        {
+          id: 'opka_kejadian', icon: '&#9888;', label: 'Kejadian di Atas KA', judul: 'LAPORAN PAMKA DAERAH / KEJADIAN DI ATAS KA',
+          fields: [
+            { id: 'ka', label: 'Nama & Nomor KA', placeholder: 'Contoh: KA 27 Muria' },
+            { id: 'waktu', label: 'Hari, Tanggal & Pukul', placeholder: 'Contoh: Rabu, 09 Des 2026 Pukul 10.15 WIB' },
+            { id: 'lokasi', label: 'Lokasi / Petak Jalan / KM', placeholder: 'Petak jalan Wlr - Kns KM 42+100' },
+            { id: 'uraian', label: 'Uraian Kejadian & Tindakan', type: 'textarea', placeholder: 'Kronologi singkat & tindakan...' }
+          ]
+        }
+      ],
+      OBVIT: [
+        {
+          id: 'obvit_jalur', icon: '&#128739;', label: 'Pam Jalur', judul: 'LAPORAN GIAT PAM JALUR',
+          fields: [
+            { id: 'wilayah', label: 'Wilayah / Petak / Stasiun', placeholder: 'Wilayah 4B.3 Daop 4 SM (Kbd - Wlr - Kns)' },
+            { id: 'waktu', label: 'Hari, Tanggal & Jam Patroli', placeholder: 'Rabu, 09 Des 2026 (08.00 - 12.00 WIB)' },
+            { id: 'sasaran', label: 'Sasaran & Hasil Giat', type: 'textarea', placeholder: 'Pengecekan jembatan, perlintasan sebidang, dan Polmas...' }
+          ]
+        },
+        {
+          id: 'obvit_pamsta', icon: '&#127970;', label: 'Pamsta', judul: 'LAPORAN GIAT PAMSTA (STASIUN)',
+          fields: [
+            { id: 'stasiun', label: 'Nama Stasiun', placeholder: 'Stasiun Semarang Tawang (SMT)' },
+            { id: 'jenis', label: 'Jenis Laporan Pamsta', placeholder: 'Timbang Terima / Patroli / KA Datang-Berangkat' },
+            { id: 'waktu', label: 'Hari, Tanggal & Shift', placeholder: 'Rabu, 09 Des 2026 / Shift Pagi' },
+            { id: 'uraian', label: 'Uraian Situasi & Kekuatan Personil', type: 'textarea', placeholder: 'Rincian giat & kekuatan personil...' }
+          ]
+        },
+        {
+          id: 'obvit_lapsus', icon: '&#128680;', label: 'Lapsus Pamsta', judul: 'LAPORAN KHUSUS KEJADIAN (LAPSUS PAMSTA)',
+          fields: [
+            { id: 'stasiun', label: 'Lokasi Stasiun / Area', placeholder: 'Stasiun Semarang Poncol (SMC)' },
+            { id: 'waktu', label: 'Hari, Tanggal & Pukul', placeholder: 'Rabu, 09 Des 2026 Pukul 14.30 WIB' },
+            { id: 'identitas', label: 'Identitas Pihak Terkait', placeholder: 'Nama / Umur / Alamat' },
+            { id: 'kronologi', label: 'Kronologi & Penanganan', type: 'textarea', placeholder: 'Uraian lengkap kejadian & penyelesaian...' }
+          ]
+        }
+      ]
+    };
+
+    let currentCategory = 'OPKA';
+    let currentLaporanSub = 'opka_cctv';
+    let currentSakuTab = 'PERDIR';
+
+    function switchNav(viewId) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById(viewId).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+
+      if (viewId === 'viewHome') document.getElementById('navHome').classList.add('active');
+      if (viewId === 'viewRiwayat') { document.getElementById('navRiwayat').classList.add('active'); renderRiwayat(); }
+      if (viewId === 'viewBukuSaku') { document.getElementById('navDokumen').classList.add('active'); renderBukuSaku(); }
+      if (viewId === 'viewProfil') { document.getElementById('navProfil').classList.add('active'); loadProfilInputs(); }
+      if (viewId === 'viewLaporan' || viewId === 'viewCategoryPage') document.getElementById('navHome').classList.add('active');
+
+      window.scrollTo(0, 0);
+    }
+
+    function openCategoryPage(category) {
+      currentCategory = category;
+      currentLaporanSub = strukturLaporan[category][0].id;
+      document.getElementById('categoryPageTitle').textContent = `HALAMAN ${category}`;
+      switchNav('viewCategoryPage');
+      renderLaporanPills();
+    }
+
+    function renderLaporanPills() {
+      const list = strukturLaporan[currentCategory];
+      const activeObj = list.find(x => x.id === currentLaporanSub) || list[0];
+      document.getElementById('activeSubIndicator').textContent = activeObj.label;
+
+      document.getElementById('laporanPills').innerHTML = list.map(item => `
+        <button class="sub-menu-btn ${item.id === currentLaporanSub ? 'active' : ''}" onclick="currentLaporanSub='${item.id}'; renderLaporanPills();">
+          <span style="font-size:15px;">${item.icon}</span>
+          <span>${item.label}</span>
+        </button>
+      `).join('');
+      renderLaporanForm();
+    }
+
+    function renderLaporanForm() {
+      const config = strukturLaporan[currentCategory].find(x => x.id === currentLaporanSub);
+      const today = new Date().toISOString().split('T')[0];
+      const fieldsHtml = config.fields.map(f => f.type === 'textarea'
+        ? `<div class="form-group"><label>${f.label}</label><textarea class="form-control" id="fld_${f.id}" placeholder="${f.placeholder || ''}"></textarea></div>`
+        : `<div class="form-group"><label>${f.label}</label><input type="${f.type || 'text'}" class="form-control" id="fld_${f.id}" value="${f.type === 'date' ? today : ''}" placeholder="${f.placeholder || ''}"></div>`
+      ).join('');
+
+      document.getElementById('laporanFormContainer').innerHTML = `
+        <div class="dark-card">
+          <div class="dark-card-top">
+            <div class="dark-card-title">${config.judul}</div>
+            <button class="btn-reset-mini" onclick="renderLaporanForm(); showToast('Form dikosongkan');">Reset</button>
+          </div>
+          ${fieldsHtml}
+          <div class="form-group">
+            <label>Dokumentasi Foto Lapangan</label>
+            <label class="photo-upload-box">
+              <span>&#128247; Ketuk untuk Ambil / Pilih Foto</span>
+              <input type="file" accept="image/*" style="display:none" onchange="previewPhoto(this)">
+              <img id="photoPreview" class="photo-preview" alt="Preview Foto">
+            </label>
+          </div>
+          <div class="action-grid">
+            <button class="btn-action btn-copy" onclick="generateLaporan('copy')">&#128203; Salin Teks</button>
+            <button class="btn-action btn-wa" onclick="generateLaporan('wa')">&#128172; Kirim WA</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function previewPhoto(input) {
+      const preview = document.getElementById('photoPreview');
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = e => { preview.src = e.target.result; preview.style.display = 'block'; };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    function generateLaporan(mode) {
+      const config = strukturLaporan[currentCategory].find(x => x.id === currentLaporanSub);
+      const nama = localStorage.getItem('polsuska_nama') || 'Febry R. Nugroho';
+      const nipp = localStorage.getItem('polsuska_nipp') || '72846';
+      const wilayah = localStorage.getItem('polsuska_wilayah') || 'Daop 4 Semarang';
+      let text = `*${config.judul}*\n*${wilayah.toUpperCase()}*\n----------------------------------\n`;
+      config.fields.forEach(f => {
+        const val = document.getElementById(`fld_${f.id}`).value.trim() || '-';
+        text += `*${f.label}:*\n${val}\n\n`;
+      });
+      text += `----------------------------------\n*Petugas Pelapor:*\n${nama} (NIPP: ${nipp})`;
+      saveToRiwayat(config.judul, text);
+      if (mode === 'copy') {
+        navigator.clipboard.writeText(text).then(() => showToast('Laporan disalin & masuk riwayat!'));
+      } else {
+        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+      }
+    }
+
+    function saveToRiwayat(judul, isi) {
+      const list = JSON.parse(localStorage.getItem('polsuska_riwayat') || '[]');
+      list.unshift({ waktu: new Date().toLocaleString('id-ID'), judul, isi });
+      localStorage.setItem('polsuska_riwayat', JSON.stringify(list.slice(0, 30)));
+    }
+
+    function renderRiwayat() {
+      const list = JSON.parse(localStorage.getItem('polsuska_riwayat') || '[]');
+      const container = document.getElementById('riwayatList');
+      if (list.length === 0) {
+        container.innerHTML = `<div class="dark-card" style="text-align:center; color:var(--text-muted);">Belum ada riwayat laporan tersimpan.</div>`;
+        return;
+      }
+      container.innerHTML = list.map((item, idx) => `
+        <div class="dark-card">
+          <div style="font-size:11px; color:var(--gold); margin-bottom:4px;">${item.waktu}</div>
+          <div style="font-size:14px; font-weight:800; margin-bottom:8px;">${item.judul}</div>
+          <pre style="white-space:pre-wrap; font-size:12px; color:#cbd5e1; background:#081522; padding:10px; border-radius:8px; margin-bottom:10px;">${item.isi}</pre>
+          <button class="btn-action btn-copy" style="width:100%;" onclick="copyRiwayat(${idx})">&#128203; Salin Ulang Laporan</button>
+        </div>
+      `).join('');
+    }
+
+    function copyRiwayat(idx) {
+      const list = JSON.parse(localStorage.getItem('polsuska_riwayat') || '[]');
+      if (list[idx]) {
+        navigator.clipboard.writeText(list[idx].isi).then(() => showToast('Riwayat laporan disalin!'));
+      }
+    }
+
+    function clearRiwayat() {
+      localStorage.removeItem('polsuska_riwayat');
+      renderRiwayat();
+      showToast('Riwayat dibersihkan');
+    }
+
+    function switchSakuTab(tab) {
+      currentSakuTab = tab;
+      document.getElementById('tabPerdir').classList.toggle('active-tab', tab === 'PERDIR');
+      document.getElementById('tabSop').classList.toggle('active-tab', tab === 'SOP');
+      renderBukuSaku();
+    }
+
+    function renderBukuSaku() {
+      const keyword = document.getElementById('searchSaku').value.toLowerCase();
+      const filtered = dataBukuSaku.filter(doc => {
+        const matchTab = keyword ? true : (doc.kategori === currentSakuTab);
+        return matchTab && (doc.judul.toLowerCase().includes(keyword) || doc.isi.toLowerCase().includes(keyword));
+      });
+      const container = document.getElementById('bukuSakuList');
+      if (filtered.length === 0) {
+        container.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:20px;">Dokumen tidak ditemukan.</p>`;
+        return;
+      }
+      container.innerHTML = filtered.map(doc => `
+        <div class="doc-item" onclick="openDoc('${doc.id}')">
+          <div>
+            <span class="doc-badge ${doc.kategori === 'PERDIR' ? 'badge-perdir' : 'badge-sop'}">${doc.kategori}</span>
+            <div class="doc-title">${doc.judul}</div>
+          </div>
+          <div style="color:var(--gold); font-size:20px; font-weight:bold;">&#8250;</div>
+        </div>
+      `).join('');
+    }
+
+    function openDoc(docId) {
+      const doc = dataBukuSaku.find(d => d.id === docId);
+      if (!doc) return;
+      const badge = document.getElementById('modalDocBadge');
+      badge.textContent = doc.kategori;
+      badge.className = `doc-badge ${doc.kategori === 'PERDIR' ? 'badge-perdir' : 'badge-sop'}`;
+      document.getElementById('modalDocTitle').textContent = doc.judul;
+      document.getElementById('modalDocContent').textContent = doc.isi;
+      document.getElementById('modalDoc').classList.add('active');
+    }
+
+    function loadProfilInputs() {
+      document.getElementById('setNama').value = localStorage.getItem('polsuska_nama') || 'Febry R. Nugroho';
+      document.getElementById('setNipp').value = localStorage.getItem('polsuska_nipp') || '72846';
+      document.getElementById('setWilayah').value = localStorage.getItem('polsuska_wilayah') || 'Daop 4 Semarang';
+    }
+
+    function saveSettings() {
+      localStorage.setItem('polsuska_nama', document.getElementById('setNama').value.trim());
+      localStorage.setItem('polsuska_nipp', document.getElementById('setNipp').value.trim());
+      localStorage.setItem('polsuska_wilayah', document.getElementById('setWilayah').value.trim());
+      updateHomeDisplay();
+      showToast('Pengaturan tersimpan!');
+      switchNav('viewHome');
+    }
+
+    function updateHomeDisplay() {
+      const nama = localStorage.getItem('polsuska_nama') || 'Febry R. Nugroho';
+      const nipp = localStorage.getItem('polsuska_nipp') || '72846';
+      const wilayah = localStorage.getItem('polsuska_wilayah') || 'Daop 4 Semarang';
+      document.getElementById('bannerPetugas').textContent = `${nama} - NIPP. ${nipp}`;
+      document.getElementById('headerDaop').textContent = wilayah.toUpperCase();
+      document.getElementById('bannerUnit').innerHTML = `POLSUSKA ${wilayah.toUpperCase()}`;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    applyBannerImage();
+    updateHomeDisplay();
+  </script>
+</body>
+</html>
